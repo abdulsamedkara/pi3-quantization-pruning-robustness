@@ -15,8 +15,10 @@ Son güncelleme: 1 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | FP32 MobileNetV2 eğitim betiği (`kod/egitim.py`) | Yazıldı; durdurup devam etme sınandı |
 | Tek epoch süre ölçümü (FP32 / AMP) | Yapıldı (`sonuclar/egitim/zamanlama_*`) |
 | FP32 temel modeller, 3 tohum × 100 epoch | Eğitim sürüyor, sonuç henüz yok |
+| Test değerlendirme betiği (`kod/test_degerlendir.py`) | Yazıldı. "Test kümesi bir model dosyası için yalnızca bir kez" kilidi sahte küçük kümeyle sınandı; gerçek test kümesine henüz bakılmadı |
+| INT8 (PTQ) dönüştürme betiği (`kod/int8_donustur.py`) | Yazıldı; 1 epoch'lık atılabilir bir modelle işlem hattı denendi (bu sayılar sonuç değildir) |
 | Test doğruluğu | Henüz yok |
-| INT8 (eğitim sonrası nicemleme), boyut, doğruluk | Henüz yok |
+| INT8 boyut ve doğruluk sonuçları | Henüz yok (eğitim bitince gerçek modellerle) |
 | PGD saldırısı (STE ile benzetim, gerçek INT8'de değerlendirme) | Henüz yok |
 | Raspberry Pi 3 Model B ölçümleri | Henüz yok. Kart elde; microSD kart bekleniyor |
 
@@ -51,6 +53,21 @@ Yarıda kalırsa aynı ayarlarla `--devam` ekleyerek kaldığı yerden sürdür�
 - Eğitim 45 000, doğrulama 5 000 örnektir. Bölme sabittir (`--bolme_tohumu`). **Test kümesine bu betikte bakılmaz.**
 - Model: MobileNetV2, yalnızca giriş evrişiminin adımı 1 yapılmış (varyant B). Normalizasyon modelin içindedir; model 0–1 aralığında girdi alır.
 - Çıktılar `sonuclar/egitim/<ad>/` altına yazılır: `config.json` (ayarlar, sürümler, tohum), `log.csv`, model dosyaları (`*.pt`, depoya girmez).
+
+## Değerlendirme ve INT8
+
+```powershell
+# ONNX (FP32) üret, eğitim sonrası INT8 nicemle, boyut ve DOĞRULAMA kümesinde doğruluk raporla
+.\.venv\Scripts\python.exe kod\int8_donustur.py --model sonuclar\egitim\mnv2B_s0_e100\best.pt
+
+# Nihai temiz doğruluk: TEST kümesi, bir model dosyası için yalnızca bir kez
+.\.venv\Scripts\python.exe kod\test_degerlendir.py --model sonuclar\egitim\mnv2B_s0_e100\best.pt
+.\.venv\Scripts\python.exe kod\test_degerlendir.py --model sonuclar\modeller\mnv2B_s0_e100\int8_ptq.onnx
+```
+
+- INT8: QDQ biçimi, kanal başına ağırlık ölçeği, statik kalibrasyon. Kalibrasyon resimleri eğitim kümesinden, sabit tohumla seçilir (test kümesinden asla).
+- Ayarlar doğrulama kümesine bakılarak seçilebilir; test kümesine bakılarak asla.
+- Sonuçlar `sonuclar/boyut.csv`, `sonuclar/test_dogruluk.csv` dosyalarına eklenir; `.onnx` ve `.pt` dosyaları depoya girmez.
 
 ## Klasörler
 
