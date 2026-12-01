@@ -1,0 +1,54 @@
+{
+  "baslangic": "2026-11-26T00:04:26",
+  "argumanlar": {
+    "ad": "zamanlama_B_fp32",
+    "varyant": "B",
+    "epochs": 1,
+    "seed": 0,
+    "bolme_tohumu": 0,
+    "batch": 128,
+    "lr": 0.1,
+    "wd": 0.0005,
+    "momentum": 0.9,
+    "warmup_epochs": 0.0,
+    "amp": false
+  },
+  "egitim_ornek": 45000,
+  "dogrulama_ornek": 5000,
+  "bolme_tr_idx_ilk5": [
+    19977,
+    31768,
+    43126,
+    29441,
+    6245
+  ],
+  "bolme_val_idx_ilk5": [
+    11841,
+    19602,
+    45519,
+    25747,
+    42642
+  ],
+  "normalizasyon_ortalama": [
+    0.4914766550064087,
+    0.48228463530540466,
+    0.4465480148792267
+  ],
+  "normalizasyon_std": [
+    0.24709948897361755,
+    0.2434634119272232,
+    0.2615838348865509
+  ],
+  "parametre_sayisi": 2236682,
+  "surumler": {
+    "python": "3.12.10",
+    "torch": "2.13.0+cu126",
+    "torchvision": "0.28.0+cu126",
+    "numpy": "2.5.4",
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "isletim_sistemi": "Windows-10-10.0.19045-SP0"
+  },
+  "betik": "kod/egitim.py"
+}

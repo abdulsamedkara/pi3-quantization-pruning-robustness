@@ -1,0 +1,21 @@
+# Herkese açık depo: varsayılan olarak hiçbir şey alınmaz; yalnızca aşağıda açıkça izin verilenler girer.
+# (Kişisel belgeler, başvuru metinleri, veri kümeleri, sanal ortam ve model dosyaları depoya girmez.)
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/kod/
+!/cihaz/
+!/plan/
+!/olcumler/
+!/sonuclar/
+
+# Kişisel çalışma notu depoya girmez
+/plan/DEVAM_NOTLARI.md
+
+# Her yerde dışarıda tutulanlar
+*.pt
+*.pth
+*.onnx
+__pycache__/
+*.pyc
