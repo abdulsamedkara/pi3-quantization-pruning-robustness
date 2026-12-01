@@ -15,6 +15,7 @@ Son güncelleme: 1 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | FP32 MobileNetV2 eğitim betiği (`kod/egitim.py`) | Yazıldı; durdurup devam etme sınandı |
 | Tek epoch süre ölçümü (FP32 / AMP) | Yapıldı (`sonuclar/egitim/zamanlama_*`) |
 | FP32 temel modeller, 3 tohum × 100 epoch | Eğitim sürüyor, sonuç henüz yok |
+| Birim ve tümleşik testler (`kod/testler/`) | 17 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
 | Test değerlendirme betiği (`kod/test_degerlendir.py`) | Yazıldı. "Test kümesi bir model dosyası için yalnızca bir kez" kilidi sahte küçük kümeyle sınandı; gerçek test kümesine henüz bakılmadı |
 | INT8 (PTQ) dönüştürme betiği (`kod/int8_donustur.py`) | Yazıldı; 1 epoch'lık atılabilir bir modelle işlem hattı denendi (bu sayılar sonuç değildir) |
 | Test doğruluğu | Henüz yok |
@@ -53,6 +54,14 @@ Yarıda kalırsa aynı ayarlarla `--devam` ekleyerek kaldığı yerden sürdür�
 - Eğitim 45 000, doğrulama 5 000 örnektir. Bölme sabittir (`--bolme_tohumu`). **Test kümesine bu betikte bakılmaz.**
 - Model: MobileNetV2, yalnızca giriş evrişiminin adımı 1 yapılmış (varyant B). Normalizasyon modelin içindedir; model 0–1 aralığında girdi alır.
 - Çıktılar `sonuclar/egitim/<ad>/` altına yazılır: `config.json` (ayarlar, sürümler, tohum), `log.csv`, model dosyaları (`*.pt`, depoya girmez).
+
+## Testler
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s kod\testler -v
+```
+
+Yalnızca standart kütüphane (`unittest`) kullanılır. INT8 tümleşik testi CIFAR-10 eğitim kümesine ihtiyaç duyar; `veri/` yoksa o testler atlanır.
 
 ## Değerlendirme ve INT8
 
