@@ -1,0 +1,247 @@
+{
+  "tarih": "2026-12-02T23:52:10",
+  "argumanlar": {
+    "pt": "sonuclar\\egitim\\mnv2B_s0_e100\\best.pt",
+    "int8": "sonuclar\\modeller\\mnv2B_s0_e100\\int8_ptq.onnx",
+    "kume": "val",
+    "n": 1000,
+    "altkume_tohumu": 0,
+    "bolme_tohumu": 0,
+    "eps": "1,2,4,8",
+    "adim": 20,
+    "alpha_carpan": 2.5,
+    "restart": 1,
+    "ste": "kirpilmis",
+    "fgsm": true,
+    "kontrol_gradyansiz": true,
+    "kare_sorgu": 200,
+    "kare_n": 200,
+    "kare_eps": "2,8",
+    "batch": 250,
+    "tohum": 0,
+    "cihaz": "cuda",
+    "cikti": "D:\\ceng\\projeler\\bitirme_tezi\\On_Calisma\\sonuclar",
+    "yine": false,
+    "notlar": "ayar secimi: dogrulama kumesi, seed 0"
+  },
+  "dogrulamalar": {
+    "benzetim_gercek_int8": {
+      "tahmin_uyusma": 0.993,
+      "en_buyuk_mutlak_logit_farki": 0.4839262366294861,
+      "ortalama_mutlak_logit_farki": 0.05179393291473389
+    },
+    "fgsm_fp32_pt_eps1": {
+      "en_buyuk_bozucu": 0.003921598196029663,
+      "sinir_icinde": true
+    },
+    "fgsm_int8_benzetim_eps1": {
+      "en_buyuk_bozucu": 0.003921598196029663,
+      "sinir_icinde": true
+    },
+    "pgd_fp32_pt_eps1": {
+      "en_buyuk_bozucu": 0.003921598196029663,
+      "sinir_icinde": true
+    },
+    "pgd_int8_benzetim_eps1": {
+      "en_buyuk_bozucu": 0.003921598196029663,
+      "sinir_icinde": true
+    },
+    "fgsm_fp32_pt_eps2": {
+      "en_buyuk_bozucu": 0.007843166589736938,
+      "sinir_icinde": true
+    },
+    "fgsm_int8_benzetim_eps2": {
+      "en_buyuk_bozucu": 0.007843166589736938,
+      "sinir_icinde": true
+    },
+    "pgd_fp32_pt_eps2": {
+      "en_buyuk_bozucu": 0.007843166589736938,
+      "sinir_icinde": true
+    },
+    "pgd_int8_benzetim_eps2": {
+      "en_buyuk_bozucu": 0.007843166589736938,
+      "sinir_icinde": true
+    },
+    "fgsm_fp32_pt_eps4": {
+      "en_buyuk_bozucu": 0.01568630337715149,
+      "sinir_icinde": true
+    },
+    "fgsm_int8_benzetim_eps4": {
+      "en_buyuk_bozucu": 0.01568630337715149,
+      "sinir_icinde": true
+    },
+    "pgd_fp32_pt_eps4": {
+      "en_buyuk_bozucu": 0.01568630337715149,
+      "sinir_icinde": true
+    },
+    "pgd_int8_benzetim_eps4": {
+      "en_buyuk_bozucu": 0.01568630337715149,
+      "sinir_icinde": true
+    },
+    "fgsm_fp32_pt_eps8": {
+      "en_buyuk_bozucu": 0.03137257695198059,
+      "sinir_icinde": true
+    },
+    "fgsm_int8_benzetim_eps8": {
+      "en_buyuk_bozucu": 0.03137257695198059,
+      "sinir_icinde": true
+    },
+    "pgd_fp32_pt_eps8": {
+      "en_buyuk_bozucu": 0.03137257695198059,
+      "sinir_icinde": true
+    },
+    "pgd_int8_benzetim_eps8": {
+      "en_buyuk_bozucu": 0.03137257695198059,
+      "sinir_icinde": true
+    }
+  },
+  "saglik": [
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: fgsm fp32_pt->fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: fgsm fp32_pt->int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: fgsm fp32_pt->int8_ort",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: fgsm int8_benzetim->fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: fgsm int8_benzetim->int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: fgsm int8_benzetim->int8_ort",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: pgd fp32_pt->fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: pgd fp32_pt->int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: pgd fp32_pt->int8_ort",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: pgd int8_benzetim->fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: pgd int8_benzetim->int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "ε arttıkça doğruluk düşüyor: pgd int8_benzetim->int8_ort",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=1 fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=2 fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=4 fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=8 fp32_pt",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=1 int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=2 int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=4 int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "PGD <= FGSM (kendi hedefinde) ε=8 int8_benzetim",
+      "tamam": true,
+      "ayrinti": ""
+    },
+    {
+      "kontrol": "STE saldırısı, FP32'den aktarımdan zayıf değil (INT8 hedefi) ε=1",
+      "tamam": true,
+      "ayrinti": "STE 0.205 / aktarım 0.201"
+    },
+    {
+      "kontrol": "STE saldırısı, FP32'den aktarımdan zayıf değil (INT8 hedefi) ε=2",
+      "tamam": true,
+      "ayrinti": "STE 0.006 / aktarım 0.006"
+    },
+    {
+      "kontrol": "gradyansız saldırı STE'den güçlü değil (gradyan maskelemesi şüphesi yok) ε=2",
+      "tamam": true,
+      "ayrinti": "kare 0.825 / STE 0.000 (ilk 200 örnek)"
+    },
+    {
+      "kontrol": "STE saldırısı, FP32'den aktarımdan zayıf değil (INT8 hedefi) ε=4",
+      "tamam": true,
+      "ayrinti": "STE 0.000 / aktarım 0.000"
+    },
+    {
+      "kontrol": "STE saldırısı, FP32'den aktarımdan zayıf değil (INT8 hedefi) ε=8",
+      "tamam": true,
+      "ayrinti": "STE 0.000 / aktarım 0.000"
+    },
+    {
+      "kontrol": "gradyansız saldırı STE'den güçlü değil (gradyan maskelemesi şüphesi yok) ε=8",
+      "tamam": true,
+      "ayrinti": "kare 0.495 / STE 0.000 (ilk 200 örnek)"
+    }
+  ],
+  "surumler": {
+    "torch": "2.13.0+cu126",
+    "numpy": "2.5.4",
+    "onnxruntime": "1.32.0"
+  },
+  "altkume_ilk10_indeks": [
+    9,
+    12,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    39,
+    42
+  ]
+}
