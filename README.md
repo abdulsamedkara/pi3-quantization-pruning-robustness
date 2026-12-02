@@ -15,7 +15,7 @@ Son güncelleme: 2 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | FP32 MobileNetV2 eğitim betiği (`kod/egitim.py`) | Yazıldı; durdurup devam etme sınandı |
 | Tek epoch süre ölçümü (FP32 / AMP) | Yapıldı (`sonuclar/egitim/zamanlama_*`) |
 | FP32 temel modeller, 3 tohum × 100 epoch | Eğitim sürüyor, sonuç henüz yok |
-| Birim ve tümleşik testler (`kod/testler/`) | 17 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
+| Birim ve tümleşik testler (`kod/testler/`) | 27 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
 | Test değerlendirme betiği (`kod/test_degerlendir.py`) | Yazıldı. "Test kümesi bir model dosyası için yalnızca bir kez" kilidi sahte küçük kümeyle sınandı; gerçek test kümesine henüz bakılmadı |
 | INT8 (PTQ) dönüştürme betiği (`kod/int8_donustur.py`) | Yazıldı; 1 epoch'lık atılabilir bir modelle işlem hattı denendi (bu sayılar sonuç değildir) |
 | Test doğruluğu | Henüz yok |
@@ -23,7 +23,8 @@ Son güncelleme: 2 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | PGD saldırısı (STE ile benzetim, gerçek INT8'de değerlendirme) | Henüz yok |
 | Raspberry Pi 3 Model B kurulumu | Yapıldı: Raspberry Pi OS Lite 64 bit, SSH, ONNX Runtime ve LiteRT kuruldu; ONNX Runtime çalışıyor, LiteRT yalnızca içe aktarıldı (`olcumler/`, `kod/pi/`) |
 | Raspberry Pi 3 Model B güç ve ısı testi | Yapıldı (`olcumler/pi_guc_testi.txt`): laptop USB beslemesinde düşük voltaj, 5 V / 2,1 A duvar adaptöründe temiz açılış ve 4 çekirdek yükte kısma yok; soğutucu olmadığı için ölçümler 1 iş parçacığıyla planlandı |
-| Raspberry Pi 3 Model B gecikme ölçümleri | Henüz yok |
+| Pi gecikme ölçüm betikleri (`kod/pi/`) | Yazıldı ve atılabilir modelle Pi'de uçtan uca sınandı (bu sayılar sonuç değildir): karışık sıralı turlar, her turda sıcaklık ve kısma kaydı, geçersiz turların tekrarı, sunucu–cihaz tahmin uyumu |
+| Raspberry Pi 3 Model B gecikme ölçümleri (gerçek modellerle) | Henüz yok (eğitim bitince) |
 
 Cihaz: Raspberry Pi 3 Model B Rev 1.2 (kart üzerindeki yazıdan ve cihazda `/proc/device-tree/model` ile doğrulandı).
 
@@ -80,6 +81,18 @@ Yalnızca standart kütüphane (`unittest`) kullanılır. INT8 tümleşik testi 
 - Ayarlar doğrulama kümesine bakılarak seçilebilir; test kümesine bakılarak asla.
 - Sonuçlar `sonuclar/boyut.csv`, `sonuclar/test_dogruluk.csv` dosyalarına eklenir; `.onnx` ve `.pt` dosyaları depoya girmez.
 
+## Pi'de gecikme ölçümü
+
+```powershell
+.\.venv\Scripts\python.exe kod\pi\pi_olcum_calistir.py --kullanici <pi_kullanicisi> --model fp32=<fp32.onnx> --model int8=<int8_ptq.onnx>
+.\.venv\Scripts\python.exe kod\pi\ozetle.py olcumler\gecikme_<damga>.csv
+```
+
+- Pi'ye kopyalar, ölçer, sonuçları `olcumler/` altına alır (CSV, meta JSON, ham çıktı). Kullanıcı adı ve ağ adresi depoya yazılmaz.
+- batch 1, sabit iş parçacığı (varsayılan 1), ısınma sonrası tur başına 30 ölçüm, turlar yapılandırmalar arasında karışık sırada.
+- Her turun başında ve sonunda sıcaklık ve `get_throttled` kaydedilir; bayraklı tur geçersiz sayılır ve tekrarlanır.
+- Tahmin uyumu doğrulama kümesinde kontrol edilir (test kümesi değil).
+
 ## Klasörler
 
 | Klasör | İçerik |
@@ -95,4 +108,6 @@ Yalnızca standart kütüphane (`unittest`) kullanılır. INT8 tümleşik testi 
 - Rastgele tohum sabit; Python, torch ve CUDA sürümleri her koşuda `config.json` dosyasına yazılır.
 - Gecikme ölçümü (planlanan): ısınmadan sonra en az 30 tekrar, ortanca ve ortalama ± std; Raspberry Pi'de sıcaklık ve kısma durumu her ölçümde kaydedilir.
 - Güç ölçer olmadığı için enerji ölçülmez; MAC ve BitOPs yalnızca vekil ölçüt olarak ayrı etiketlenecektir.
+
+
 
