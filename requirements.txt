@@ -1,4 +1,7 @@
-﻿filelock==4.2.4
+﻿ai-edge-litert==2.4.1
+backports.strenum==1.2.8
+colorama==0.4.6
+filelock==4.2.4
 flatbuffers==25.12.19
 fsspec==2026.9.0
 Jinja2==3.1.6
@@ -16,4 +19,5 @@ setuptools==78.1.0
 sympy==1.14.0
 torch==2.13.0+cu126
 torchvision==0.28.0+cu126
+tqdm==4.70.1
 typing_extensions==4.16.0

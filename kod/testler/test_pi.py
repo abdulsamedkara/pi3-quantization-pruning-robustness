@@ -83,7 +83,11 @@ class OzetleTesti(unittest.TestCase):
             self.assertAlmostEqual(s["fp32"]["ortalama_ms"], 11.5)
             self.assertEqual(s["fp32"]["gecersiz_tur"], 1)
             self.assertEqual((s["fp32"]["tur_ortanca_min_ms"], s["fp32"]["tur_ortanca_max_ms"]), (11.0, 12.0))
-            self.assertAlmostEqual(ozetle.hizlanma(s), 11.5 / 6.5)
+            self.assertAlmostEqual(ozetle.hizlanma(s)["onnx"], 11.5 / 6.5)
+
+    def test_hizlanma_onekli_etiketler(self):
+        s = {"tflite_fp32": {"ortanca_ms": 20.0}, "tflite_int8": {"ortanca_ms": 10.0}, "fp32": {"ortanca_ms": 9.0}}
+        self.assertEqual(ozetle.hizlanma(s), {"tflite_": 2.0})  # 'fp32' için int8 yok
 
 
 class UcAUcTesti(unittest.TestCase):

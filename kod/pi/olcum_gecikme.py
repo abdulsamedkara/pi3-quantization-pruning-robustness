@@ -96,13 +96,62 @@ def sha256_16(yol):
     return h.hexdigest()[:16]
 
 
+class OrtOturum:
+    """ONNX Runtime oturumu. Girdi: (N,3,32,32) float32 (NCHW)."""
+
+    def __init__(self, yol, thread):
+        import onnxruntime as ort
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = thread
+        so.inter_op_num_threads = 1
+        so.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+        self.s = ort.InferenceSession(yol, so, providers=["CPUExecutionProvider"])
+        self.ad = self.s.get_inputs()[0].name
+        self.runtime = f"onnxruntime {ort.__version__}"
+
+    def calistir(self, x):
+        return self.s.run(None, {self.ad: x})[0]
+
+    def toplu(self, girdi):
+        return np.concatenate([self.calistir(girdi[k:k + 16]) for k in range(0, len(girdi), 16)])
+
+
+class TfliteOturum:
+    """LiteRT (TFLite) yorumlayıcısı. Girdi: (1,3,32,32) float32; model NHWC ise dönüştürülür, tamsayı girdi/çıktı
+    modellerinde nicemleme parametreleriyle (ölçek, sıfır noktası) çevrilir."""
+
+    def __init__(self, yol, thread):
+        import importlib.metadata as md
+        from ai_edge_litert.interpreter import Interpreter
+        self.i = Interpreter(model_path=yol, num_threads=thread)
+        self.i.allocate_tensors()
+        g, c = self.i.get_input_details()[0], self.i.get_output_details()[0]
+        self.g_idx, self.g_dtype, self.g_q = g["index"], g["dtype"], g["quantization"]
+        self.c_idx, self.c_dtype, self.c_q = c["index"], c["dtype"], c["quantization"]
+        sekil = list(g["shape"])
+        self.nhwc = len(sekil) == 4 and sekil[-1] == 3
+        self.runtime = "ai-edge-litert " + md.version("ai-edge-litert")
+
+    def calistir(self, x):
+        a = np.transpose(x, (0, 2, 3, 1)) if self.nhwc else x
+        if self.g_dtype != np.float32:
+            olcek, sifir = self.g_q
+            bilgi = np.iinfo(self.g_dtype)
+            a = np.clip(np.round(a / olcek + sifir), bilgi.min, bilgi.max)
+        self.i.set_tensor(self.g_idx, np.ascontiguousarray(a, dtype=self.g_dtype))
+        self.i.invoke()
+        y = self.i.get_tensor(self.c_idx)
+        if self.c_dtype != np.float32:
+            olcek, sifir = self.c_q
+            y = (y.astype(np.float32) - sifir) * olcek
+        return y
+
+    def toplu(self, girdi):
+        return np.concatenate([self.calistir(girdi[k:k + 1]) for k in range(len(girdi))])
+
+
 def oturum(yol, thread):
-    import onnxruntime as ort
-    so = ort.SessionOptions()
-    so.intra_op_num_threads = thread
-    so.inter_op_num_threads = 1
-    so.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
-    return ort.InferenceSession(yol, so, providers=["CPUExecutionProvider"])
+    return TfliteOturum(yol, thread) if yol.endswith(".tflite") else OrtOturum(yol, thread)
 
 
 def girdi_uret(tohum):
@@ -112,10 +161,9 @@ def girdi_uret(tohum):
 # ---- bellek modu ------------------------------------------------------------------------------
 def bellek_modu(a):
     s = oturum(a.model_yolu, a.thread)
-    ad = s.get_inputs()[0].name
     x = girdi_uret(a.tohum)
     for _ in range(a.isinma + 20):
-        s.run(None, {ad: x})
+        s.calistir(x)
     durum = dosya_oku("/proc/self/status")
     hwm = re.search(r"VmHWM:\s+(\d+)", durum)
     rss = re.search(r"VmRSS:\s+(\d+)", durum)
@@ -129,8 +177,7 @@ def uyum_modu(a):
     for kayit in a.model:
         etiket, yol = kayit.split("=", 1)
         s = oturum(yol, a.thread)
-        ad = s.get_inputs()[0].name
-        cikti = np.concatenate([s.run(None, {ad: girdi[k:k + 16]})[0] for k in range(0, len(girdi), 16)])
+        cikti = s.toplu(girdi)
         np.save(os.path.join(a.cikti, f"uyum_{etiket}.npy"), cikti)
         print(f"uyum: {etiket} {cikti.shape}")
 
@@ -175,11 +222,8 @@ def main():
     damga = datetime.now().strftime("%Y%m%d_%H%M%S")
     csv_yolu = os.path.join(a.cikti, f"gecikme_{damga}.csv")
     cihaz = dosya_oku("/proc/device-tree/model", platform.machine()).replace("\x00", "")
-    import onnxruntime as ort
-    runtime = f"onnxruntime {ort.__version__}"
-
     meta = {
-        "tarih": datetime.now().isoformat(timespec="seconds"), "cihaz": cihaz, "runtime": runtime,
+        "tarih": datetime.now().isoformat(timespec="seconds"), "cihaz": cihaz, "runtime": "",
         "python": sys.version.split()[0], "makine": platform.machine(), "betik_surum": a.betik_surum,
         "betik_sha256_16": sha256_16(os.path.abspath(__file__)), "argumanlar": vars(a),
         "baslangic": {"sicaklik_c": sicaklik(), "throttled": kisma(), "saat_mhz": saat_mhz(),
@@ -201,17 +245,19 @@ def main():
         meta["modeller"][etiket]["bellek_tepe_mb"] = round(b["vmhwm_kb"] / 1024, 1) if b["vmhwm_kb"] else None
 
     # oturumlar (yükleme süresi ölçüme girmez) ve ilk çağrı
-    oturumlar, girdiler = {}, {}
+    oturumlar, runtimeler = {}, {}
     x = girdi_uret(a.tohum)
     for etiket, yol in modeller.items():
         t0 = time.perf_counter()
         s = oturum(yol, a.thread)
         meta["modeller"][etiket]["yukleme_s"] = round(time.perf_counter() - t0, 3)
-        ad = s.get_inputs()[0].name
         t1 = time.perf_counter()
-        s.run(None, {ad: x})
+        s.calistir(x)
         meta["modeller"][etiket]["ilk_cagri_ms"] = round((time.perf_counter() - t1) * 1000, 2)
-        oturumlar[etiket], girdiler[etiket] = s, ad
+        oturumlar[etiket], runtimeler[etiket] = s, s.runtime
+        meta["modeller"][etiket]["runtime"] = s.runtime
+    runtime = " + ".join(sorted(set(runtimeler.values())))
+    meta["runtime"] = runtime
 
     baz = kisma() & YAPISKAN_MASKE if kisma() >= 0 else 0
     print(f"{cihaz} | {runtime} | thread={a.thread} | tur={a.tur} x tekrar={a.tekrar} | baslangic "
@@ -222,7 +268,7 @@ def main():
         w.writeheader()
         for tur in range(1, a.tur + 1):
             for etiket in karisik_sira(modeller, a.tohum, tur):
-                s, ad = oturumlar[etiket], girdiler[etiket]
+                s = oturumlar[etiket]
                 for deneme in range(1, a.maks_yeniden + 2):
                     # soğuma
                     t_bekle = time.time()
@@ -233,11 +279,11 @@ def main():
                         notlar.append("sicak_basladi")
                     t_once, k_once = sicaklik(), kisma()
                     for _ in range(a.isinma):
-                        s.run(None, {ad: x})
+                        s.calistir(x)
                     sureler = []
                     for _ in range(a.tekrar):
                         t0 = time.perf_counter_ns()
-                        s.run(None, {ad: x})
+                        s.calistir(x)
                         sureler.append((time.perf_counter_ns() - t0) / 1e6)
                     t_sonra, k_sonra, mhz = sicaklik(), kisma(), saat_mhz()
                     gecerli, baz, neden = tur_degerlendir(k_once, k_sonra, baz)
@@ -246,7 +292,7 @@ def main():
                     for i, ms in enumerate(sureler, start=1):
                         w.writerow({"tarih": datetime.now().isoformat(timespec="seconds"), "model_etiket": etiket,
                                     "model_sha256_16": meta["modeller"][etiket]["sha256_16"], "cihaz": cihaz,
-                                    "runtime": runtime, "tohum": a.tohum, "batch": 1, "thread": a.thread,
+                                    "runtime": runtimeler[etiket], "tohum": a.tohum, "batch": 1, "thread": a.thread,
                                     "tur": tur, "deneme": deneme, "tekrar_no": i, "gecikme_ms": round(ms, 4),
                                     "sicaklik_once_c": t_once, "sicaklik_sonra_c": t_sonra,
                                     "throttled_once": hex(k_once) if k_once >= 0 else "",

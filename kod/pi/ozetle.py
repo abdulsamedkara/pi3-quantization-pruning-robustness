@@ -50,9 +50,13 @@ def ozetle(satirlar):
 
 
 def hizlanma(sonuc):
-    if "fp32" in sonuc and "int8" in sonuc:
-        return sonuc["fp32"]["ortanca_ms"] / sonuc["int8"]["ortanca_ms"]
-    return None
+    """Etiketi 'fp32' ile biten her model için aynı önekli '...int8' varsa ortancalar oranı (FP32 / INT8).
+    Anahtar: önek ('' -> 'onnx', 'tflite_' -> 'tflite_')."""
+    cikti = {}
+    for e in sonuc:
+        if e.endswith("fp32") and (e[:-4] + "int8") in sonuc:
+            cikti[e[:-4] or "onnx"] = sonuc[e]["ortanca_ms"] / sonuc[e[:-4] + "int8"]["ortanca_ms"]
+    return cikti
 
 
 def main():
@@ -68,9 +72,8 @@ def main():
         print(f"{e:<10}{s['n']:>6}{s['tur_sayisi']:>5}{s['ortanca_ms']:>10.2f}"
               f"{s['ortalama_ms']:>9.2f}±{s['std_ms']:<6.2f}{s['p95_ms']:>9.2f}"
               f"{s['tur_ortanca_min_ms']:>12.2f}–{s['tur_ortanca_max_ms']:<8.2f}{s['gecersiz_tur']:>9}")
-    h = hizlanma(sonuc)
-    if h is not None:
-        print(f"ortanca oranı FP32 / INT8 = {h:.3f}  (>1: INT8 daha hızlı)")
+    for ad, h in hizlanma(sonuc).items():
+        print(f"ortanca oranı FP32 / INT8 [{ad}] = {h:.3f}  (>1: INT8 daha hızlı)")
     if a.yaz:
         with open(a.yaz, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(next(iter(sonuc.values())).keys()))

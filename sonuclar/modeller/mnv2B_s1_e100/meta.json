@@ -1,0 +1,75 @@
+{
+  "tarih": "2026-12-02T23:52:01",
+  "kaynak_model": "sonuclar/egitim/mnv2B_s1_e100/best.pt",
+  "kaynak_epoch": 96,
+  "argumanlar": {
+    "model": "sonuclar\\egitim\\mnv2B_s1_e100\\best.pt",
+    "cikti": "",
+    "kalibrasyon_sayisi": 500,
+    "kalibrasyon_tohumu": 0,
+    "agirlik_tipi": "qint8",
+    "aktivasyon_tipi": "qint8",
+    "kalibrasyon_yontemi": "minmax",
+    "kanal_basina_yok": false,
+    "opset": 17,
+    "bolme_tohumu": 0,
+    "deneme": false
+  },
+  "boyut_bayt": {
+    "fp32": 8920728,
+    "fp32_on_islenmis": 8925426,
+    "int8": 2615275,
+    "oran_int8_fp32": 0.2931683378307241
+  },
+  "dogrulama": {
+    "n": 5000,
+    "fp32_onnx": 0.9082,
+    "int8": 0.906,
+    "fark_puan": 0.21999999999999797,
+    "tahmin_uyusmasi": 0.9888,
+    "standart_hata": 0.0040834485425924
+  },
+  "pytorch_onnx_en_buyuk_logit_farki": 8.58306884765625e-06,
+  "kalibrasyon": {
+    "sayi": 500,
+    "tohum": 0,
+    "indeks_ozeti_sha256_16": "2c36705f4b576e8b",
+    "ilk10_indeks": [
+      24777,
+      8185,
+      31525,
+      21253,
+      12284,
+      9215,
+      37207,
+      9103,
+      26696,
+      32139
+    ],
+    "kaynak": "resmi EĞİTİM kümesi (45 000'lik eğitim bölmesi)"
+  },
+  "sha256_16": {
+    "fp32": "81b28c2ddd93565b",
+    "int8": "7bb1301ce6b13633"
+  },
+  "int8_islem_sayilari": {
+    "DequantizeLinear": 172,
+    "Sub": 1,
+    "Div": 1,
+    "QuantizeLinear": 66,
+    "Conv": 52,
+    "Add": 10,
+    "GlobalAveragePool": 1,
+    "Flatten": 1,
+    "Gemm": 1
+  },
+  "surumler": {
+    "python": "3.12.10",
+    "torch": "2.13.0+cu126",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.4",
+    "isletim_sistemi": "Windows-10-10.0.19045-SP0"
+  },
+  "betik": "kod/int8_donustur.py"
+}

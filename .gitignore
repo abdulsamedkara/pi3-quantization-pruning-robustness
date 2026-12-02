@@ -17,5 +17,8 @@
 *.pt
 *.pth
 *.onnx
+*.tflite
+*.npy
+saved_model/
 __pycache__/
 *.pyc

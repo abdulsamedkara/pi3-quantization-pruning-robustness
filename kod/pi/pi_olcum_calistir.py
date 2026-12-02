@@ -22,7 +22,9 @@ from datetime import datetime
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ortak  # noqa: E402
+import olcum_gecikme as og  # noqa: E402
 
 PI_BETIK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "olcum_gecikme.py")
 
@@ -134,7 +136,7 @@ def main():
         sonuc = {}
         for etiket, yol in modeller.items():
             pi = np.load(os.path.join(gecici, "uyum", f"uyum_{etiket}.npy"))
-            lap = ortak.ort_mantik(ortak.ort_oturumu(yol), ortak.torch.from_numpy(girdi))
+            lap = og.oturum(yol, 1).toplu(girdi)  # laptopta aynı sarmalayıcı: .onnx -> ONNX Runtime, .tflite -> LiteRT
             sonuc[etiket] = {"n": int(len(girdi)),
                              "tahmin_uyusma": float((pi.argmax(1) == lap.argmax(1)).mean()),
                              "en_buyuk_mutlak_logit_farki": float(np.abs(pi - lap).max())}
