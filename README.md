@@ -15,12 +15,13 @@ Son güncelleme: 2 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | FP32 MobileNetV2 eğitim betiği (`kod/egitim.py`) | Yazıldı; durdurup devam etme sınandı |
 | Tek epoch süre ölçümü (FP32 / AMP) | Yapıldı (`sonuclar/egitim/zamanlama_*`) |
 | FP32 temel modeller, 3 tohum × 100 epoch | Eğitim sürüyor, sonuç henüz yok |
-| Birim ve tümleşik testler (`kod/testler/`) | 27 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
+| Birim ve tümleşik testler (`kod/testler/`) | 41 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
 | Test değerlendirme betiği (`kod/test_degerlendir.py`) | Yazıldı. "Test kümesi bir model dosyası için yalnızca bir kez" kilidi sahte küçük kümeyle sınandı; gerçek test kümesine henüz bakılmadı |
 | INT8 (PTQ) dönüştürme betiği (`kod/int8_donustur.py`) | Yazıldı; 1 epoch'lık atılabilir bir modelle işlem hattı denendi (bu sayılar sonuç değildir) |
 | Test doğruluğu | Henüz yok |
 | INT8 boyut ve doğruluk sonuçları | Henüz yok (eğitim bitince gerçek modellerle) |
-| PGD saldırısı (STE ile benzetim, gerçek INT8'de değerlendirme) | Henüz yok |
+| Saldırı değerlendirme betiği (`kod/saldiri_degerlendir.py`, `kod/saldiri_ortak.py`) | Yazıldı: INT8 ONNX grafiğinden türevlenebilir benzetim (QDQ + STE), PGD/FGSM, FP32'den aktarım, gradyansız Square Attack kontrolü, sağlık kontrolleri; atılabilir modelle doğrulama kümesinde sınandı (bu sayılar sonuç değildir) |
+| PGD altında doğruluk (gerçek modellerle) | Henüz yok (eğitim bitince) |
 | Raspberry Pi 3 Model B kurulumu | Yapıldı: Raspberry Pi OS Lite 64 bit, SSH, ONNX Runtime ve LiteRT kuruldu; ONNX Runtime çalışıyor, LiteRT yalnızca içe aktarıldı (`olcumler/`, `kod/pi/`) |
 | Raspberry Pi 3 Model B güç ve ısı testi | Yapıldı (`olcumler/pi_guc_testi.txt`): laptop USB beslemesinde düşük voltaj, 5 V / 2,1 A duvar adaptöründe temiz açılış ve 4 çekirdek yükte kısma yok; soğutucu olmadığı için ölçümler 1 iş parçacığıyla planlandı |
 | Pi gecikme ölçüm betikleri (`kod/pi/`) | Yazıldı ve atılabilir modelle Pi'de uçtan uca sınandı (bu sayılar sonuç değildir): karışık sıralı turlar, her turda sıcaklık ve kısma kaydı, geçersiz turların tekrarı, sunucu–cihaz tahmin uyumu |
@@ -81,6 +82,17 @@ Yalnızca standart kütüphane (`unittest`) kullanılır. INT8 tümleşik testi 
 - Ayarlar doğrulama kümesine bakılarak seçilebilir; test kümesine bakılarak asla.
 - Sonuçlar `sonuclar/boyut.csv`, `sonuclar/test_dogruluk.csv` dosyalarına eklenir; `.onnx` ve `.pt` dosyaları depoya girmez.
 
+## Saldırı değerlendirmesi
+
+```powershell
+.\.venv\Scripts\python.exe kod\saldiri_degerlendir.py --pt sonuclar\egitim\mnv2B_s0_e100\best.pt --int8 sonuclar\modeller\mnv2B_s0_e100\int8_ptq.onnx --kume val --n 1000 --eps 1,2,4,8 --fgsm --kontrol_gradyansiz
+```
+
+- Saldırı FP32 modelde ve INT8 grafiğinden okunan türevlenebilir benzetimde (aynı ölçekler ve sıfır noktaları, yuvarlama için STE) üretilir; **gerçek INT8 modelde (ONNX Runtime) değerlendirilir**. Benzetim ile gerçek INT8 arasındaki fark ölçülüp kaydedilir.
+- Kontroller: FP32'den aktarım, gradyansız Square Attack, sağlık kontrolleri (ε arttıkça düşüş, PGD ≤ FGSM, STE saldırısı ≤ aktarım).
+- Ayarlar `--kume val` ile seçilir; `--kume test` aynı model çifti için bir kez çalışır (`--yine` ile tekrar, "tekrar" olarak işaretlenir).
+- Sonuçlar `sonuclar/saldiri_sonuclari.csv` ve `sonuclar/saldiri/` altına yazılır.
+
 ## Pi'de gecikme ölçümü
 
 ```powershell
@@ -108,6 +120,8 @@ Yalnızca standart kütüphane (`unittest`) kullanılır. INT8 tümleşik testi 
 - Rastgele tohum sabit; Python, torch ve CUDA sürümleri her koşuda `config.json` dosyasına yazılır.
 - Gecikme ölçümü (planlanan): ısınmadan sonra en az 30 tekrar, ortanca ve ortalama ± std; Raspberry Pi'de sıcaklık ve kısma durumu her ölçümde kaydedilir.
 - Güç ölçer olmadığı için enerji ölçülmez; MAC ve BitOPs yalnızca vekil ölçüt olarak ayrı etiketlenecektir.
+
+
 
 
 
