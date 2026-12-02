@@ -1,0 +1,13 @@
+﻿# Pi 3 Model B: 'calisiyor mu' denemesi (OLCUM DEGILDIR; protokol disi, 5 cagri, ilk yukleme dahil degil)
+# Kayit (laptop saati): 2026-12-02T19:31:44
+# Besleme: duvar adaptoru (5 V, 2,1 A). Model: 1 epoch'luk atilabilir MobileNetV2 (kod/int8_donustur.py ciktisi); cikti anlamsiz, yalnizca calisma kontrolu
+# Betik: kod/pi/pi_calisiyor_mu.py; Pi'de ~/tez-venv ortami (olcumler/pi_requirements.txt)
+
+python 3.13.5
+onnxruntime 1.32.0 ['AzureExecutionProvider', 'CPUExecutionProvider']
+fp32.onnx: yukleme 0.14 s | cikti (1, 10) sonlu=True | 5 cagri (ms, OLCUM DEGIL): [37.9, 36.1, 35.9, 35.9, 35.8]
+int8_ptq.onnx: yukleme 0.25 s | cikti (1, 10) sonlu=True | 5 cagri (ms, OLCUM DEGIL): [16.9, 15.5, 15.5, 15.5, 15.4]
+FP32 ve INT8 ayni sinifi mi seciyor (tek ornek): True
+ai_edge_litert Interpreter ice aktarildi: Interpreter
+throttled=0x0
+temp=49.4'C

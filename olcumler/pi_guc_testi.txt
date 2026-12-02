@@ -1,0 +1,63 @@
+﻿# Pi 3 Model B guc/kisma testi - Test 1: besleme LAPTOP USB PORTUNDAN (duvar adaptoru DEGIL; kullanici bildirdi)
+# Kayit (laptop saati): 2026-12-02T19:17:19
+# Yontem: bosta okuma, ardindan 4 cekirdekte 45 s python dongusu; her 5 s'de sicaklik, kisma bayragi, ARM saat hizi
+# Bayrak anlami: 0x1 su an dusuk voltaj, 0x4 su an kisilmis, 0x10000 acilistan beri dusuk voltaj oldu, 0x40000 acilistan beri kisma oldu
+
+[bosta]
+up 5 minutes
+throttled=0x50000
+temp=58.0'C
+frequency(48)=1200000000
+
+[yuk: 4 cekirdek, 45 s; t = saniye]
+t=5 temp=68.2'C throttled=0x50000 frequency(48)=1200000000
+t=10 temp=72.5'C throttled=0x50000 frequency(48)=1200000000
+t=15 temp=74.7'C throttled=0x50000 frequency(48)=1200000000
+t=20 temp=77.4'C throttled=0x50000 frequency(48)=1200000000
+t=25 temp=79.0'C throttled=0x50000 frequency(48)=1200000000
+t=30 temp=80.1'C throttled=0x70000 frequency(48)=1199998000
+t=35 temp=80.1'C throttled=0x70002 frequency(48)=1141000000
+t=40 temp=80.6'C throttled=0x70002 frequency(48)=1141000000
+t=45 temp=80.6'C throttled=0x70002 frequency(48)=1141000000
+
+# Test 2: TEK cekirdek (1 is parcacigi), 90 s, soguticisiz (acik havada); besleme yine LAPTOP USB PORTUNDAN
+# Kayit (laptop saati): 2026-12-02T19:21:07
+# Not: Test 1'den sonra yeniden baslatma yapilmadi; 0x10000/0x20000/0x40000 acilistan beri yapisik bayraklardir, yeni olay icin 0x1/0x2/0x4/0x8 (anlik) bitlerine bakilir
+
+[bosta]
+throttled=0x70000
+temp=47.2'C
+frequency(48)=1200000000
+[yuk: 1 cekirdek, 90 s]
+t=10 temp=50.5'C throttled=0x70000 frequency(48)=1199998000
+t=20 temp=51.5'C throttled=0x70000 frequency(48)=1200000000
+t=30 temp=52.6'C throttled=0x70000 frequency(48)=1200002000
+t=40 temp=53.2'C throttled=0x70000 frequency(48)=1199998000
+t=50 temp=53.7'C throttled=0x70000 frequency(48)=1200000000
+t=60 temp=53.7'C throttled=0x70000 frequency(48)=1200002000
+t=70 temp=54.2'C throttled=0x70000 frequency(48)=1200000000
+t=80 temp=54.8'C throttled=0x70000 frequency(48)=1200000000
+t=90 temp=54.8'C throttled=0x70000 frequency(48)=1200000000
+
+# DUZELTME NOTU: Test 1 ve Test 2'de Pi laptopun USB portundan besleniyordu (portlar tipik olarak 0,5-0,9 A verir). Dusuk voltaj bayraklari bu beslemeye aittir; Pi'nin kendi sinirini gostermez. Duvar adaptorune gecildikten sonra testler yeniden yapilacak (Test 3).
+
+
+# Test 3: besleme DUVAR ADAPTORU (etiket: 5 V, 2,1 A; kullanici bildirdi) + ayni micro-USB kablo; soguticisiz
+# Kayit (laptop saati): 2026-12-02T19:26:30
+
+[temiz acilis, bosta]
+up 1 minute
+throttled=0x0
+temp=45.6'C
+frequency(48)=1200126000
+
+[yuk: 4 cekirdek, 45 s]
+t=5 temp=58.0'C throttled=0x0 frequency(48)=1200000000
+t=10 temp=62.8'C throttled=0x0 frequency(48)=1200000000
+t=15 temp=66.6'C throttled=0x0 frequency(48)=1199998000
+t=20 temp=68.8'C throttled=0x0 frequency(48)=1200000000
+t=25 temp=70.4'C throttled=0x0 frequency(48)=1200000000
+t=30 temp=72.0'C throttled=0x0 frequency(48)=1200000000
+t=35 temp=73.1'C throttled=0x0 frequency(48)=1200000000
+t=40 temp=74.1'C throttled=0x0 frequency(48)=1200002000
+t=45 temp=75.2'C throttled=0x0 frequency(48)=1200000000

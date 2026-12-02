@@ -1,4 +1,4 @@
-# Raspberry Pi'de nicemleme ve budama: doğruluk, hız ve saldırı dayanıklılığı (ön çalışma)
+﻿# Raspberry Pi'de nicemleme ve budama: doğruluk, hız ve saldırı dayanıklılığı (ön çalışma)
 
 Bitirme tezi ön çalışması (takım kodu: YYI-1065). Soru: Bir görüntü sınıflandırma modelini nicemleme (FP16, INT8) ve budama ile küçülttüğümüzde, **boyut, doğruluk, Raspberry Pi 3 Model B üzerindeki gecikme ve saldırı dayanıklılığı** nasıl değişir?
 
@@ -6,7 +6,7 @@ Bu depodaki her sayı bir betik çıktısından gelmelidir. Çalıştırılmamı
 
 ## Durum
 
-Son güncelleme: 1 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gösterir.
+Son güncelleme: 2 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gösterir.
 
 | İş | Durum |
 |---|---|
@@ -21,9 +21,11 @@ Son güncelleme: 1 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | Test doğruluğu | Henüz yok |
 | INT8 boyut ve doğruluk sonuçları | Henüz yok (eğitim bitince gerçek modellerle) |
 | PGD saldırısı (STE ile benzetim, gerçek INT8'de değerlendirme) | Henüz yok |
-| Raspberry Pi 3 Model B ölçümleri | Henüz yok. Kart elde; microSD kart bekleniyor |
+| Raspberry Pi 3 Model B kurulumu | Yapıldı: Raspberry Pi OS Lite 64 bit, SSH, ONNX Runtime ve LiteRT kuruldu; ONNX Runtime çalışıyor, LiteRT yalnızca içe aktarıldı (`olcumler/`, `kod/pi/`) |
+| Raspberry Pi 3 Model B güç ve ısı testi | Yapıldı (`olcumler/pi_guc_testi.txt`): laptop USB beslemesinde düşük voltaj, 5 V / 2,1 A duvar adaptöründe temiz açılış ve 4 çekirdek yükte kısma yok; soğutucu olmadığı için ölçümler 1 iş parçacığıyla planlandı |
+| Raspberry Pi 3 Model B gecikme ölçümleri | Henüz yok |
 
-Cihaz: Raspberry Pi 3 Model B (kart üzerindeki yazıdan doğrulandı; cihazda komutla ayrıca doğrulanacak).
+Cihaz: Raspberry Pi 3 Model B Rev 1.2 (kart üzerindeki yazıdan ve cihazda `/proc/device-tree/model` ile doğrulandı).
 
 ## Kurulum
 
@@ -93,3 +95,4 @@ Yalnızca standart kütüphane (`unittest`) kullanılır. INT8 tümleşik testi 
 - Rastgele tohum sabit; Python, torch ve CUDA sürümleri her koşuda `config.json` dosyasına yazılır.
 - Gecikme ölçümü (planlanan): ısınmadan sonra en az 30 tekrar, ortanca ve ortalama ± std; Raspberry Pi'de sıcaklık ve kısma durumu her ölçümde kaydedilir.
 - Güç ölçer olmadığı için enerji ölçülmez; MAC ve BitOPs yalnızca vekil ölçüt olarak ayrı etiketlenecektir.
+

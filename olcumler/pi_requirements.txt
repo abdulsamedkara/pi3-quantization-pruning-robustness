@@ -1,0 +1,11 @@
+﻿Python 3.13.5
+ai-edge-litert==2.4.1
+backports.strenum==1.2.8
+flatbuffers==25.12.19
+ml_dtypes==0.7.0
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+protobuf==7.36.2
+tqdm==4.70.1
+typing_extensions==4.16.0
