@@ -14,12 +14,12 @@ Son güncelleme: 3 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | CIFAR-10 | İndirildi ve doğrulandı (50 000 eğitim, 10 000 test) |
 | FP32 MobileNetV2 eğitim betiği (`kod/egitim.py`) | Yazıldı; durdurup devam etme sınandı |
 | Tek epoch süre ölçümü (FP32 / AMP) | Yapıldı (`sonuclar/egitim/zamanlama_*`) |
-| FP32 temel modeller, 3 tohum × 100 epoch | Tohum 0 ve 1 tamamlandı (en iyi epoch'ta doğrulama doğruluğu 0,9086 ve 0,9082); tohum 2 sürüyor |
-| Birim ve tümleşik testler (`kod/testler/`) | 41 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
+| FP32 temel modeller, 3 tohum × 100 epoch | Üç tohum da tamamlandı (en iyi doğrulama doğruluğu 0,9086, 0,9082, 0,9096) |
+| Birim ve tümleşik testler (`kod/testler/`) | 42 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
 | Test değerlendirme betiği (`kod/test_degerlendir.py`) | Yazıldı. "Test kümesi bir model dosyası için yalnızca bir kez" kilidi sahte küçük kümeyle sınandı; gerçek test kümesine henüz bakılmadı |
 | INT8 (PTQ) dönüştürme betiği (`kod/int8_donustur.py`) | Yazıldı; 1 epoch'lık atılabilir bir modelle işlem hattı denendi (bu sayılar sonuç değildir) |
 | Test doğruluğu | Henüz yok |
-| INT8 (PTQ) boyut ve doğruluk | Tohum 0 ve 1 için **doğrulama kümesinde** ölçüldü (`sonuclar/boyut.csv`): ONNX Runtime INT8 boyut oranı 0,293, doğruluk kaybı 0,10 ve 0,22 puan. Test kümesi sonucu henüz yok |
+| INT8 (PTQ) boyut ve doğruluk | Üç tohum için **doğrulama kümesinde** ölçüldü (`sonuclar/boyut.csv`): ONNX Runtime INT8 boyut oranı 0,293, doğruluk kaybı 0,10, 0,22 ve 0,10 puan. Test kümesi sonucu henüz yok |
 | Saldırı değerlendirme betiği (`kod/saldiri_degerlendir.py`, `kod/saldiri_ortak.py`) | Yazıldı: INT8 ONNX grafiğinden türevlenebilir benzetim (QDQ + STE), PGD/FGSM, FP32'den aktarım, gradyansız Square Attack kontrolü, sağlık kontrolleri; atılabilir modelle doğrulama kümesinde sınandı (bu sayılar sonuç değildir) |
 | PGD altında doğruluk (gerçek modellerle) | Henüz yok (eğitim bitince) |
 | Raspberry Pi 3 Model B kurulumu | Yapıldı: Raspberry Pi OS Lite 64 bit, SSH, ONNX Runtime ve LiteRT kuruldu; ONNX Runtime çalışıyor, LiteRT yalnızca içe aktarıldı (`olcumler/`, `kod/pi/`) |
