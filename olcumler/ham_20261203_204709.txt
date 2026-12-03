@@ -1,0 +1,46 @@
+# komut: cd ~/olcum/20261203_204709 && ~/tez-venv/bin/python olcum_gecikme.py --model fp32=fp32.onnx --model int8=int8_ptq.onnx --model tflite_fp32=tflite_fp32.tflite --model tflite_int8=tflite_int8.tflite --thread 1 --tur 10 --tekrar 30 --isinma 20 --basla_sicaklik 60.0 --tohum 0 --cikti cikti --betik_surum '4e736c0' --not 'tohum 0 modelleri, soğutucusuz, 1 iş parçacığı, duvar adaptörü'
+# laptop betik sürümü: 4e736c0
+Raspberry Pi 3 Model B Rev 1.2 | ai-edge-litert 2.4.1 + onnxruntime 1.32.0 | thread=1 | tur=10 x tekrar=30 | baslangic 41.9 C, throttled=0x0
+tur  1 tflite_int8 deneme 1 ortanca    8.98 ms | 46.2->46.2 C | throttled 0x0 | GECERLI
+tur  1 fp32     deneme 1 ortanca   36.03 ms | 46.7->46.2 C | throttled 0x0 | GECERLI
+tur  1 tflite_fp32 deneme 1 ortanca   13.01 ms | 46.2->47.2 C | throttled 0x0 | GECERLI
+tur  1 int8     deneme 1 ortanca   15.51 ms | 47.2->47.2 C | throttled 0x0 | GECERLI
+tur  2 int8     deneme 1 ortanca   15.52 ms | 47.2->46.2 C | throttled 0x0 | GECERLI
+tur  2 tflite_fp32 deneme 1 ortanca   13.01 ms | 47.2->47.2 C | throttled 0x0 | GECERLI
+tur  2 tflite_int8 deneme 1 ortanca    8.98 ms | 47.8->47.8 C | throttled 0x0 | GECERLI
+tur  2 fp32     deneme 1 ortanca   36.06 ms | 47.8->47.2 C | throttled 0x0 | GECERLI
+tur  3 tflite_int8 deneme 1 ortanca    8.98 ms | 47.8->47.8 C | throttled 0x0 | GECERLI
+tur  3 fp32     deneme 1 ortanca   36.10 ms | 47.2->48.3 C | throttled 0x0 | GECERLI
+tur  3 tflite_fp32 deneme 1 ortanca   13.04 ms | 47.8->49.4 C | throttled 0x0 | GECERLI
+tur  3 int8     deneme 1 ortanca   15.53 ms | 48.9->48.3 C | throttled 0x0 | GECERLI
+tur  4 tflite_fp32 deneme 1 ortanca   13.01 ms | 48.9->49.4 C | throttled 0x0 | GECERLI
+tur  4 fp32     deneme 1 ortanca   36.05 ms | 49.4->48.3 C | throttled 0x0 | GECERLI
+tur  4 tflite_int8 deneme 1 ortanca    8.97 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  4 int8     deneme 1 ortanca   15.51 ms | 48.9->48.3 C | throttled 0x0 | GECERLI
+tur  5 fp32     deneme 1 ortanca   36.12 ms | 48.9->49.4 C | throttled 0x0 | GECERLI
+tur  5 int8     deneme 1 ortanca   15.53 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  5 tflite_int8 deneme 1 ortanca    8.98 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  5 tflite_fp32 deneme 1 ortanca   13.02 ms | 49.4->49.9 C | throttled 0x0 | GECERLI
+tur  6 tflite_int8 deneme 1 ortanca    8.97 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  6 tflite_fp32 deneme 1 ortanca   13.00 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  6 int8     deneme 1 ortanca   15.52 ms | 50.5->49.4 C | throttled 0x0 | GECERLI
+tur  6 fp32     deneme 1 ortanca   36.06 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  7 tflite_int8 deneme 1 ortanca    8.98 ms | 49.9->49.9 C | throttled 0x0 | GECERLI
+tur  7 int8     deneme 1 ortanca   15.51 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  7 fp32     deneme 1 ortanca   36.02 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  7 tflite_fp32 deneme 1 ortanca   13.03 ms | 49.4->49.4 C | throttled 0x0 | GECERLI
+tur  8 fp32     deneme 1 ortanca   36.05 ms | 50.5->49.4 C | throttled 0x0 | GECERLI
+tur  8 tflite_fp32 deneme 1 ortanca   13.01 ms | 49.4->50.5 C | throttled 0x0 | GECERLI
+tur  8 tflite_int8 deneme 1 ortanca    8.99 ms | 49.9->49.9 C | throttled 0x0 | GECERLI
+tur  8 int8     deneme 1 ortanca   15.55 ms | 50.5->50.5 C | throttled 0x0 | GECERLI
+tur  9 fp32     deneme 1 ortanca   36.04 ms | 50.5->49.9 C | throttled 0x0 | GECERLI
+tur  9 int8     deneme 1 ortanca   15.54 ms | 50.5->49.9 C | throttled 0x0 | GECERLI
+tur  9 tflite_fp32 deneme 1 ortanca   13.01 ms | 49.9->49.9 C | throttled 0x0 | GECERLI
+tur  9 tflite_int8 deneme 1 ortanca    8.98 ms | 50.5->50.5 C | throttled 0x0 | GECERLI
+tur 10 tflite_int8 deneme 1 ortanca    8.97 ms | 50.5->50.5 C | throttled 0x0 | GECERLI
+tur 10 tflite_fp32 deneme 1 ortanca   13.02 ms | 49.9->50.5 C | throttled 0x0 | GECERLI
+tur 10 int8     deneme 1 ortanca   15.53 ms | 50.5->51.0 C | throttled 0x0 | GECERLI
+tur 10 fp32     deneme 1 ortanca   36.06 ms | 51.0->50.5 C | throttled 0x0 | GECERLI
+CSV: cikti/gecikme_20261203_204726.csv
+
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.

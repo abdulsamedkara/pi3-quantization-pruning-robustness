@@ -25,7 +25,7 @@ Son güncelleme: 3 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | Raspberry Pi 3 Model B kurulumu | Yapıldı: Raspberry Pi OS Lite 64 bit, SSH, ONNX Runtime ve LiteRT kuruldu; ONNX Runtime çalışıyor, LiteRT yalnızca içe aktarıldı (`olcumler/`, `kod/pi/`) |
 | Raspberry Pi 3 Model B güç ve ısı testi | Yapıldı (`olcumler/pi_guc_testi.txt`): laptop USB beslemesinde düşük voltaj, 5 V / 2,1 A duvar adaptöründe temiz açılış ve 4 çekirdek yükte kısma yok; soğutucu olmadığı için ölçümler 1 iş parçacığıyla planlandı |
 | Pi gecikme ölçüm betikleri (`kod/pi/`) | Yazıldı ve atılabilir modelle Pi'de uçtan uca sınandı (bu sayılar sonuç değildir): karışık sıralı turlar, her turda sıcaklık ve kısma kaydı, geçersiz turların tekrarı, sunucu–cihaz tahmin uyumu |
-| Raspberry Pi 3 Model B gecikme ölçümleri (gerçek modellerle) | Henüz yok (eğitim bitince) |
+| Raspberry Pi 3 Model B gecikme ölçümleri (gerçek modellerle) | Tohum 0 modelleriyle yapıldı, 1 iş parçacığı, 300 ölçüm/model, geçersiz tur yok (`olcumler/`). Ortanca (ms): ONNX Runtime FP32 36,05, INT8 15,52 (2,32 kat); LiteRT FP32 13,02, INT8 8,98 (1,45 kat) |
 
 Cihaz: Raspberry Pi 3 Model B Rev 1.2 (kart üzerindeki yazıdan ve cihazda `/proc/device-tree/model` ile doğrulandı).
 

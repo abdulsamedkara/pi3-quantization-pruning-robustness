@@ -1,0 +1,26 @@
+{
+  "tarih": "2026-12-03T20:48:39",
+  "kume": "dogrulama (resmi egitim kumesinin ayrilan 5000'i)",
+  "sonuc": {
+    "fp32": {
+      "n": 256,
+      "tahmin_uyusma": 1.0,
+      "en_buyuk_mutlak_logit_farki": 3.814697265625e-06
+    },
+    "int8": {
+      "n": 256,
+      "tahmin_uyusma": 1.0,
+      "en_buyuk_mutlak_logit_farki": 0.20739692449569702
+    },
+    "tflite_fp32": {
+      "n": 256,
+      "tahmin_uyusma": 1.0,
+      "en_buyuk_mutlak_logit_farki": 1.1444091796875e-05
+    },
+    "tflite_int8": {
+      "n": 256,
+      "tahmin_uyusma": 1.0,
+      "en_buyuk_mutlak_logit_farki": 0.0
+    }
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "tarih": "2026-12-03T20:47:26",
+  "cihaz": "Raspberry Pi 3 Model B Rev 1.2",
+  "runtime": "ai-edge-litert 2.4.1 + onnxruntime 1.32.0",
+  "python": "3.13.5",
+  "makine": "aarch64",
+  "betik_surum": "4e736c0",
+  "betik_sha256_16": "da456a479b5f8c00",
+  "argumanlar": {
+    "model": [
+      "fp32=fp32.onnx",
+      "int8=int8_ptq.onnx",
+      "tflite_fp32=tflite_fp32.tflite",
+      "tflite_int8=tflite_int8.tflite"
+    ],
+    "model_yolu": "",
+    "bellek_modu": false,
+    "uyum_girdi": "",
+    "thread": 1,
+    "tur": 10,
+    "tekrar": 30,
+    "isinma": 20,
+    "basla_sicaklik": 60.0,
+    "bekleme_en_cok_s": 300,
+    "maks_yeniden": 3,
+    "tohum": 0,
+    "cikti": "cikti",
+    "betik_surum": "4e736c0",
+    "notlar": "tohum 0 modelleri, soğutucusuz, 1 iş parçacığı, duvar adaptörü",
+    "vcgencmd_yok": false
+  },
+  "baslangic": {
+    "sicaklik_c": 41.9,
+    "throttled": 0,
+    "saat_mhz": 1200.1,
+    "governor": "ondemand"
+  },
+  "modeller": {
+    "fp32": {
+      "yol": "fp32.onnx",
+      "sha256_16": "8687411d34ae70f8",
+      "boyut_bayt": 8920728,
+      "bellek_tepe_mb": 74.5,
+      "yukleme_s": 0.335,
+      "ilk_cagri_ms": 38.45,
+      "runtime": "onnxruntime 1.32.0"
+    },
+    "int8": {
+      "yol": "int8_ptq.onnx",
+      "sha256_16": "703a7084e2975475",
+      "boyut_bayt": 2615158,
+      "bellek_tepe_mb": 72.8,
+      "yukleme_s": 0.215,
+      "ilk_cagri_ms": 16.32,
+      "runtime": "onnxruntime 1.32.0"
+    },
+    "tflite_fp32": {
+      "yol": "tflite_fp32.tflite",
+      "sha256_16": "74662401b30f6326",
+      "boyut_bayt": 8909500,
+      "bellek_tepe_mb": 63.9,
+      "yukleme_s": 0.166,
+      "ilk_cagri_ms": 13.3,
+      "runtime": "ai-edge-litert 2.4.1"
+    },
+    "tflite_int8": {
+      "yol": "tflite_int8.tflite",
+      "sha256_16": "82e477073058e791",
+      "boyut_bayt": 2716728,
+      "bellek_tepe_mb": 51.6,
+      "yukleme_s": 0.092,
+      "ilk_cagri_ms": 9.16,
+      "runtime": "ai-edge-litert 2.4.1"
+    }
+  },
+  "turlar": [
+    {
+      "tur": 1,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.977,
+      "sicaklik_sonra_c": 46.2,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 1,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.03,
+      "sicaklik_sonra_c": 46.2,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 1,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.015,
+      "sicaklik_sonra_c": 47.2,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 1,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.512,
+      "sicaklik_sonra_c": 47.2,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 2,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.519,
+      "sicaklik_sonra_c": 46.2,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 2,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.013,
+      "sicaklik_sonra_c": 47.2,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 2,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.976,
+      "sicaklik_sonra_c": 47.8,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 2,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.056,
+      "sicaklik_sonra_c": 47.2,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 3,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.978,
+      "sicaklik_sonra_c": 47.8,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 3,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.102,
+      "sicaklik_sonra_c": 48.3,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 3,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.045,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 3,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.528,
+      "sicaklik_sonra_c": 48.3,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 4,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.013,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 4,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.048,
+      "sicaklik_sonra_c": 48.3,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 4,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.974,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 4,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.507,
+      "sicaklik_sonra_c": 48.3,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 5,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.125,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 5,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.526,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 5,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.984,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 5,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.018,
+      "sicaklik_sonra_c": 49.9,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 6,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.973,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 6,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 12.997,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 6,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.519,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 6,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.06,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 7,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.979,
+      "sicaklik_sonra_c": 49.9,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 7,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.513,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 7,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.024,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 7,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.029,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 8,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.054,
+      "sicaklik_sonra_c": 49.4,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 8,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.007,
+      "sicaklik_sonra_c": 50.5,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 8,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.987,
+      "sicaklik_sonra_c": 49.9,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 8,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.551,
+      "sicaklik_sonra_c": 50.5,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 9,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.04,
+      "sicaklik_sonra_c": 49.9,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 9,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.541,
+      "sicaklik_sonra_c": 49.9,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 9,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.01,
+      "sicaklik_sonra_c": 49.9,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 9,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.982,
+      "sicaklik_sonra_c": 50.5,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 10,
+      "model": "tflite_int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 8.971,
+      "sicaklik_sonra_c": 50.5,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 10,
+      "model": "tflite_fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 13.018,
+      "sicaklik_sonra_c": 50.5,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 10,
+      "model": "int8",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 15.527,
+      "sicaklik_sonra_c": 51.0,
+      "throttled_sonra": 0
+    },
+    {
+      "tur": 10,
+      "model": "fp32",
+      "deneme": 1,
+      "gecerli": true,
+      "ortanca_ms": 36.056,
+      "sicaklik_sonra_c": 50.5,
+      "throttled_sonra": 0
+    }
+  ],
+  "bitis": "2026-12-03T20:48:15"
+}
