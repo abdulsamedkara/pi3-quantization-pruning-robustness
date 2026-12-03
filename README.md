@@ -18,10 +18,10 @@ Son güncelleme: 3 Aralık 2026. Bu tablo yalnızca gerçekten yapılanları gö
 | Birim ve tümleşik testler (`kod/testler/`) | 42 test, hepsi geçiyor (veri bölmesi, model, veri artırma, ölçüler, ONNX dışa aktarım, INT8 hattı); test kümesine dokunmaz |
 | Test değerlendirme betiği (`kod/test_degerlendir.py`) | Yazıldı. "Test kümesi bir model dosyası için yalnızca bir kez" kilidi sahte küçük kümeyle sınandı; gerçek test kümesine henüz bakılmadı |
 | INT8 (PTQ) dönüştürme betiği (`kod/int8_donustur.py`) | Yazıldı; 1 epoch'lık atılabilir bir modelle işlem hattı denendi (bu sayılar sonuç değildir) |
-| Test doğruluğu | Henüz yok |
+| Test doğruluğu | 3 tohum: FP32 0,9027 / 0,9047 / 0,9081; INT8 (ONNX Runtime) 0,9027 / 0,9032 / 0,9074 (`sonuclar/test_dogruluk.csv`) |
 | INT8 (PTQ) boyut ve doğruluk | Üç tohum için **doğrulama kümesinde** ölçüldü (`sonuclar/boyut.csv`): ONNX Runtime INT8 boyut oranı 0,293, doğruluk kaybı 0,10, 0,22 ve 0,10 puan. Test kümesi sonucu henüz yok |
 | Saldırı değerlendirme betiği (`kod/saldiri_degerlendir.py`, `kod/saldiri_ortak.py`) | Yazıldı: INT8 ONNX grafiğinden türevlenebilir benzetim (QDQ + STE), PGD/FGSM, FP32'den aktarım, gradyansız Square Attack kontrolü, sağlık kontrolleri; atılabilir modelle doğrulama kümesinde sınandı (bu sayılar sonuç değildir) |
-| PGD altında doğruluk (gerçek modellerle) | Henüz yok (eğitim bitince) |
+| PGD altında doğruluk (gerçek modellerle) | Test kümesinde ölçüldü, ε = 0,5 / 1 / 2 / 8 (/255), 3 tohum (`sonuclar/saldiri_sonuclari.csv`) |
 | Raspberry Pi 3 Model B kurulumu | Yapıldı: Raspberry Pi OS Lite 64 bit, SSH, ONNX Runtime ve LiteRT kuruldu; ONNX Runtime çalışıyor, LiteRT yalnızca içe aktarıldı (`olcumler/`, `kod/pi/`) |
 | Raspberry Pi 3 Model B güç ve ısı testi | Yapıldı (`olcumler/pi_guc_testi.txt`): laptop USB beslemesinde düşük voltaj, 5 V / 2,1 A duvar adaptöründe temiz açılış ve 4 çekirdek yükte kısma yok; soğutucu olmadığı için ölçümler 1 iş parçacığıyla planlandı |
 | Pi gecikme ölçüm betikleri (`kod/pi/`) | Yazıldı ve atılabilir modelle Pi'de uçtan uca sınandı (bu sayılar sonuç değildir): karışık sıralı turlar, her turda sıcaklık ve kısma kaydı, geçersiz turların tekrarı, sunucu–cihaz tahmin uyumu |

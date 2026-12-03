@@ -1,0 +1,7 @@
+tarih,model,model_sha256_16,bicim,kume,n,dogruluk,standart_hata,calisma_zamani,tekrar,notlar,checkpoint_epoch,egitim_dogrulama_dogr
+2026-12-03T19:16:43,sonuclar/egitim/mnv2B_s0_e100/best.pt,afe58a00710785e4,pt_fp32,test,10000,0.9027,0.0030,pytorch 2.13.0+cu126 (cuda),,,93,0.9086
+2026-12-03T19:16:50,sonuclar/modeller/mnv2B_s0_e100/int8_ptq.onnx,703a7084e2975475,onnx,test,10000,0.9027,0.0030,onnxruntime 1.32.0 (CPU),,,,
+2026-12-03T19:18:49,sonuclar/egitim/mnv2B_s1_e100/best.pt,6d7c673e1abc60ea,pt_fp32,test,10000,0.9047,0.0029,pytorch 2.13.0+cu126 (cuda),,,96,0.9082
+2026-12-03T19:18:57,sonuclar/modeller/mnv2B_s1_e100/int8_ptq.onnx,7bb1301ce6b13633,onnx,test,10000,0.9032,0.0030,onnxruntime 1.32.0 (CPU),,,,
+2026-12-03T19:20:57,sonuclar/egitim/mnv2B_s2_e100/best.pt,044523e45d3106d1,pt_fp32,test,10000,0.9081,0.0029,pytorch 2.13.0+cu126 (cuda),,,97,0.9096
+2026-12-03T19:21:04,sonuclar/modeller/mnv2B_s2_e100/int8_ptq.onnx,0def5c9da1afc8b8,onnx,test,10000,0.9074,0.0029,onnxruntime 1.32.0 (CPU),,,,
