@@ -1,0 +1,1443 @@
+# komut: D:\ceng\projeler\bitirme_tezi\On_Calisma\.venv-tflite\Scripts\onnx2tf.exe -i <gecici>\statik_batch1.onnx -o <gecici>\onnx2tf_cikti -tb tf_converter -nuo -oiqt -qt per-channel -cind input <gecici>\kalibrasyon_nhwc.npy [0.0] [1.0]
+
+[07mAutomatic generation of each OP name started[0m ========================================
+[32mAutomatic generation of each OP name complete![0m
+
+[07mModel loaded[0m ========================================================================
+
+[07mModel conversion started[0m ============================================================
+[32mINFO:[0m [32minput_op_name[0m: input [32mshape[0m: [1, 3, 32, 32] [32mdtype[0m: float32
+[33mWARNING:[0m The optimization process for shape estimation is skipped because it contains OPs that cannot be inferred by the standard onnxruntime.
+[33mWARNING:[0m argument 1 (impossible<bad format char>)
+
+[32mINFO:[0m [32m2 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Sub[35m onnx_op_name[0m: /0/Sub
+[32mINFO:[0m [36m input_name.1[0m: input [36mshape[0m: [1, 3, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: 0.mean [36mshape[0m: [1, 3, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /0/Sub_output_0 [36mshape[0m: [1, 3, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: subtract
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: input [34mshape[0m: (1, 32, 32, 3) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mshape[0m: (1, 1, 1, 3) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.subtract/Sub:0 [34mshape[0m: (1, 32, 32, 3) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m73 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Div[35m onnx_op_name[0m: /0/Div
+[32mINFO:[0m [36m input_name.1[0m: /0/Sub_output_0 [36mshape[0m: [1, 3, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: 0.std [36mshape[0m: [1, 3, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /0/Div_output_0 [36mshape[0m: [1, 3, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: divide
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.math.subtract/Sub:0 [34mshape[0m: (1, 32, 32, 3) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mshape[0m: (1, 1, 1, 3) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.divide/truediv:0 [34mshape[0m: (1, 32, 32, 3) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m74 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.0/features.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /0/Div_output_0 [36mshape[0m: [1, 3, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_542 [36mshape[0m: [32, 3, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_543 [36mshape[0m: [32] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.0/features.0.0/Conv_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.divide/truediv:0 [34mshape[0m: (1, 32, 32, 3) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 3, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (32,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add/Add:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m75 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.0/features.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.0/features.0.0/Conv_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.0/features.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.0/features.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.0/features.0.2/Clip_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add/Add:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6/Relu6:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m76 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.1/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.0/features.0.2/Clip_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_545 [36mshape[0m: [32, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_546 [36mshape[0m: [32] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.1/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose/transpose:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 32, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (32,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_2/Add:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m77 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.1/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.1/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.1/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.1/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.1/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_2/Add:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_1/Relu6:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m78 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.1/conv/conv.1/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.1/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 32, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_548 [36mshape[0m: [16, 32, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_549 [36mshape[0m: [16] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.1/conv/conv.1/Conv_output_0 [36mshape[0m: [1, 16, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_1/transpose:0 [34mshape[0m: (1, 32, 32, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 32, 16) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (16,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_4/Add:0 [34mshape[0m: (1, 32, 32, 16) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m79 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.2/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.1/conv/conv.1/Conv_output_0 [36mshape[0m: [1, 16, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_551 [36mshape[0m: [96, 16, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_552 [36mshape[0m: [96] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.2/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 96, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.add_4/Add:0 [34mshape[0m: (1, 32, 32, 16) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 16, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (96,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_5/Add:0 [34mshape[0m: (1, 32, 32, 96) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m80 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.2/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.2/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 96, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.2/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.2/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.2/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 96, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_5/Add:0 [34mshape[0m: (1, 32, 32, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_2/Relu6:0 [34mshape[0m: (1, 32, 32, 96) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m81 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.2/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.2/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 96, 32, 32] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_554 [36mshape[0m: [96, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_555 [36mshape[0m: [96] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.2/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 96, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.pad/Pad:0 [34mshape[0m: (1, 34, 34, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 96, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (96,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 2, 2, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: VALID 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 96 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_6/Add:0 [34mshape[0m: (1, 16, 16, 96) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m82 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.2/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.2/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 96, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.2/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.2/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.2/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 96, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_6/Add:0 [34mshape[0m: (1, 16, 16, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_3/Relu6:0 [34mshape[0m: (1, 16, 16, 96) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m83 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.2/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.2/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 96, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_557 [36mshape[0m: [24, 96, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_558 [36mshape[0m: [24] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.2/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 24, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_3/Relu6:0 [34mshape[0m: (1, 16, 16, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 96, 24) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (24,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_7/Add:0 [34mshape[0m: (1, 16, 16, 24) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m84 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.3/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.2/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 24, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_560 [36mshape[0m: [144, 24, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_561 [36mshape[0m: [144] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.3/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.add_7/Add:0 [34mshape[0m: (1, 16, 16, 24) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 24, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (144,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_8/Add:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m85 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.3/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.3/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.3/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.3/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.3/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_8/Add:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_4/Relu6:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m86 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.3/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.3/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_563 [36mshape[0m: [144, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_564 [36mshape[0m: [144] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.3/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_4/Relu6:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 144, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (144,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 144 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_9/Add:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m87 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.3/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.3/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.3/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.3/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.3/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_9/Add:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_5/Relu6:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m88 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.3/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.3/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_566 [36mshape[0m: [24, 144, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_567 [36mshape[0m: [24] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.3/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 24, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_5/Relu6:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 144, 24) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (24,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_10/Add:0 [34mshape[0m: (1, 16, 16, 24) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m89 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.3/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.2/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 24, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.3/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 24, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.3/Add_output_0 [36mshape[0m: [1, 24, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_2/transpose:0 [34mshape[0m: (1, 24, 16, 16) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_3/transpose:0 [34mshape[0m: (1, 24, 16, 16) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_12/Add:0 [34mshape[0m: (1, 24, 16, 16) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m90 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.4/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.3/Add_output_0 [36mshape[0m: [1, 24, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_569 [36mshape[0m: [144, 24, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_570 [36mshape[0m: [144] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.4/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_4/transpose:0 [34mshape[0m: (1, 16, 16, 24) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 24, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (144,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_13/Add:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m91 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.4/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.4/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.4/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.4/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.4/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_13/Add:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_6/Relu6:0 [34mshape[0m: (1, 16, 16, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m92 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.4/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.4/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 144, 16, 16] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_572 [36mshape[0m: [144, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_573 [36mshape[0m: [144] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.4/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 144, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.pad_1/Pad:0 [34mshape[0m: (1, 18, 18, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 144, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (144,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 2, 2, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: VALID 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 144 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_14/Add:0 [34mshape[0m: (1, 8, 8, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m93 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.4/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.4/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 144, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.4/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.4/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.4/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 144, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_14/Add:0 [34mshape[0m: (1, 8, 8, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_7/Relu6:0 [34mshape[0m: (1, 8, 8, 144) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m94 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.4/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.4/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 144, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_575 [36mshape[0m: [32, 144, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_576 [36mshape[0m: [32] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.4/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_7/Relu6:0 [34mshape[0m: (1, 8, 8, 144) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 144, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (32,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_15/Add:0 [34mshape[0m: (1, 8, 8, 32) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m95 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.5/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.4/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_578 [36mshape[0m: [192, 32, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_579 [36mshape[0m: [192] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.5/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.add_15/Add:0 [34mshape[0m: (1, 8, 8, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 32, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (192,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_16/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m96 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.5/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.5/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.5/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.5/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.5/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_16/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_8/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m97 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.5/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.5/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_581 [36mshape[0m: [192, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_582 [36mshape[0m: [192] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.5/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_8/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 192, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (192,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 192 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_17/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m98 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.5/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.5/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.5/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.5/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.5/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_17/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_9/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m99 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.5/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.5/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_584 [36mshape[0m: [32, 192, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_585 [36mshape[0m: [32] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.5/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_9/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 192, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (32,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_18/Add:0 [34mshape[0m: (1, 8, 8, 32) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m100 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.5/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.4/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.5/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.5/Add_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_5/transpose:0 [34mshape[0m: (1, 32, 8, 8) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_6/transpose:0 [34mshape[0m: (1, 32, 8, 8) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_20/Add:0 [34mshape[0m: (1, 32, 8, 8) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m101 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.6/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.5/Add_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_587 [36mshape[0m: [192, 32, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_588 [36mshape[0m: [192] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.6/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_7/transpose:0 [34mshape[0m: (1, 8, 8, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 32, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (192,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_21/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m102 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.6/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.6/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.6/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.6/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.6/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_21/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_10/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m103 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.6/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.6/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_590 [36mshape[0m: [192, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_591 [36mshape[0m: [192] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.6/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_10/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 192, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (192,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 192 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_22/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m104 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.6/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.6/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.6/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.6/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.6/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_22/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_11/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m105 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.6/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.6/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_593 [36mshape[0m: [32, 192, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_594 [36mshape[0m: [32] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.6/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_11/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 192, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (32,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_23/Add:0 [34mshape[0m: (1, 8, 8, 32) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m106 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.6/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.5/Add_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.6/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.6/Add_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_9/transpose:0 [34mshape[0m: (1, 32, 8, 8) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_10/transpose:0 [34mshape[0m: (1, 32, 8, 8) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_25/Add:0 [34mshape[0m: (1, 32, 8, 8) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m107 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.7/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.6/Add_output_0 [36mshape[0m: [1, 32, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_596 [36mshape[0m: [192, 32, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_597 [36mshape[0m: [192] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.7/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_11/transpose:0 [34mshape[0m: (1, 8, 8, 32) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 32, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (192,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_26/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m108 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.7/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.7/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.7/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.7/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.7/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_26/Add:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_12/Relu6:0 [34mshape[0m: (1, 8, 8, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m109 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.7/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.7/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 192, 8, 8] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_599 [36mshape[0m: [192, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_600 [36mshape[0m: [192] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.7/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 192, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.pad_2/Pad:0 [34mshape[0m: (1, 10, 10, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 192, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (192,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 2, 2, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: VALID 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 192 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_27/Add:0 [34mshape[0m: (1, 4, 4, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m110 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.7/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.7/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 192, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.7/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.7/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.7/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 192, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_27/Add:0 [34mshape[0m: (1, 4, 4, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_13/Relu6:0 [34mshape[0m: (1, 4, 4, 192) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m111 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.7/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.7/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 192, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_602 [36mshape[0m: [64, 192, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_603 [36mshape[0m: [64] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.7/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_13/Relu6:0 [34mshape[0m: (1, 4, 4, 192) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 192, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (64,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_28/Add:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m112 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.8/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.7/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_605 [36mshape[0m: [384, 64, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_606 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.8/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.add_28/Add:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 64, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_29/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m113 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.8/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.8/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.8/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.8/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.8/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_29/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_14/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m114 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.8/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.8/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_608 [36mshape[0m: [384, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_609 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.8/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_14/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 384, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 384 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_30/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m115 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.8/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.8/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.8/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.8/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.8/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_30/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_15/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m116 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.8/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.8/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_611 [36mshape[0m: [64, 384, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_612 [36mshape[0m: [64] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.8/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_15/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 384, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (64,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_31/Add:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m117 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.8/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.7/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.8/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.8/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_12/transpose:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_13/transpose:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_33/Add:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m118 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.9/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.8/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_614 [36mshape[0m: [384, 64, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_615 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.9/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_14/transpose:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 64, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_34/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m119 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.9/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.9/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.9/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.9/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.9/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_34/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_16/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m120 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.9/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.9/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_617 [36mshape[0m: [384, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_618 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.9/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_16/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 384, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 384 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_35/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m121 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.9/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.9/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.9/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.9/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.9/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_35/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_17/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m122 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.9/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.9/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_620 [36mshape[0m: [64, 384, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_621 [36mshape[0m: [64] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.9/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_17/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 384, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (64,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_36/Add:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m123 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.9/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.8/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.9/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.9/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_16/transpose:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_17/transpose:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_38/Add:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m124 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.10/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.9/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_623 [36mshape[0m: [384, 64, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_624 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.10/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_18/transpose:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 64, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_39/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m125 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.10/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.10/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.10/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.10/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.10/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_39/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_18/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m126 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.10/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.10/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_626 [36mshape[0m: [384, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_627 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.10/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_18/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 384, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 384 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_40/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m127 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.10/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.10/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.10/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.10/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.10/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_40/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_19/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m128 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.10/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.10/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_629 [36mshape[0m: [64, 384, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_630 [36mshape[0m: [64] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.10/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_19/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 384, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (64,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_41/Add:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m129 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.10/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.9/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.10/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.10/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_20/transpose:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_21/transpose:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_43/Add:0 [34mshape[0m: (1, 64, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m130 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.11/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.10/Add_output_0 [36mshape[0m: [1, 64, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_632 [36mshape[0m: [384, 64, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_633 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.11/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_22/transpose:0 [34mshape[0m: (1, 4, 4, 64) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 64, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_44/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m131 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.11/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.11/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.11/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.11/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.11/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_44/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_20/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m132 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.11/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.11/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_635 [36mshape[0m: [384, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_636 [36mshape[0m: [384] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.11/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_20/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 384, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (384,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 384 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_45/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m133 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.11/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.11/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.11/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.11/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.11/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_45/Add:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_21/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m134 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.11/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.11/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 384, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_638 [36mshape[0m: [96, 384, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_639 [36mshape[0m: [96] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.11/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_21/Relu6:0 [34mshape[0m: (1, 4, 4, 384) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 384, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (96,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_46/Add:0 [34mshape[0m: (1, 4, 4, 96) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m135 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.12/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.11/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_641 [36mshape[0m: [576, 96, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_642 [36mshape[0m: [576] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.12/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.add_46/Add:0 [34mshape[0m: (1, 4, 4, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 96, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (576,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_47/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m136 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.12/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.12/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.12/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.12/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.12/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_47/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_22/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m137 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.12/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.12/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_644 [36mshape[0m: [576, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_645 [36mshape[0m: [576] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.12/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_22/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 576, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (576,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 576 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_48/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m138 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.12/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.12/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.12/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.12/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.12/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_48/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_23/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m139 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.12/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.12/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_647 [36mshape[0m: [96, 576, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_648 [36mshape[0m: [96] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.12/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_23/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 576, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (96,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_49/Add:0 [34mshape[0m: (1, 4, 4, 96) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m140 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.12/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.11/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.12/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.12/Add_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_23/transpose:0 [34mshape[0m: (1, 96, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_24/transpose:0 [34mshape[0m: (1, 96, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_51/Add:0 [34mshape[0m: (1, 96, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m141 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.13/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.12/Add_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_650 [36mshape[0m: [576, 96, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_651 [36mshape[0m: [576] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.13/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_25/transpose:0 [34mshape[0m: (1, 4, 4, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 96, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (576,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_52/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m142 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.13/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.13/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.13/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.13/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.13/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_52/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_24/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m143 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.13/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.13/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_653 [36mshape[0m: [576, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_654 [36mshape[0m: [576] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.13/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_24/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 576, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (576,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 576 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_53/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m144 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.13/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.13/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.13/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.13/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.13/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_53/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_25/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m145 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.13/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.13/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_656 [36mshape[0m: [96, 576, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_657 [36mshape[0m: [96] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.13/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_25/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 576, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (96,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_54/Add:0 [34mshape[0m: (1, 4, 4, 96) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m146 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.13/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.12/Add_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.13/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.13/Add_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_27/transpose:0 [34mshape[0m: (1, 96, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_28/transpose:0 [34mshape[0m: (1, 96, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_56/Add:0 [34mshape[0m: (1, 96, 4, 4) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m147 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.14/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.13/Add_output_0 [36mshape[0m: [1, 96, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_659 [36mshape[0m: [576, 96, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_660 [36mshape[0m: [576] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.14/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_29/transpose:0 [34mshape[0m: (1, 4, 4, 96) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 96, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (576,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_57/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m148 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.14/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.14/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.14/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.14/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.14/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_57/Add:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_26/Relu6:0 [34mshape[0m: (1, 4, 4, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m149 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.14/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.14/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 576, 4, 4] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_662 [36mshape[0m: [576, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_663 [36mshape[0m: [576] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.14/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 576, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.pad_3/Pad:0 [34mshape[0m: (1, 6, 6, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 576, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (576,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 2, 2, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: VALID 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 576 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_58/Add:0 [34mshape[0m: (1, 2, 2, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m150 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.14/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.14/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 576, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.14/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.14/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.14/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 576, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_58/Add:0 [34mshape[0m: (1, 2, 2, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_27/Relu6:0 [34mshape[0m: (1, 2, 2, 576) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m151 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.14/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.14/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 576, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_665 [36mshape[0m: [160, 576, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_666 [36mshape[0m: [160] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.14/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_27/Relu6:0 [34mshape[0m: (1, 2, 2, 576) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 576, 160) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (160,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_59/Add:0 [34mshape[0m: (1, 2, 2, 160) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m152 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.15/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.14/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_668 [36mshape[0m: [960, 160, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_669 [36mshape[0m: [960] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.15/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.add_59/Add:0 [34mshape[0m: (1, 2, 2, 160) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 160, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (960,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_60/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m153 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.15/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.15/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.15/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.15/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.15/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_60/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_28/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m154 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.15/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.15/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_671 [36mshape[0m: [960, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_672 [36mshape[0m: [960] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.15/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_28/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 960, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (960,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 960 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_61/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m155 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.15/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.15/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.15/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.15/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.15/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_61/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_29/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m156 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.15/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.15/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_674 [36mshape[0m: [160, 960, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_675 [36mshape[0m: [160] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.15/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_29/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 960, 160) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (160,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_62/Add:0 [34mshape[0m: (1, 2, 2, 160) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m157 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.15/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.14/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.15/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.15/Add_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_30/transpose:0 [34mshape[0m: (1, 160, 2, 2) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_31/transpose:0 [34mshape[0m: (1, 160, 2, 2) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_64/Add:0 [34mshape[0m: (1, 160, 2, 2) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m158 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.16/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.15/Add_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_677 [36mshape[0m: [960, 160, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_678 [36mshape[0m: [960] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.16/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_32/transpose:0 [34mshape[0m: (1, 2, 2, 160) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 160, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (960,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_65/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m159 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.16/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.16/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.16/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.16/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.16/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_65/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_30/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m160 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.16/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.16/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_680 [36mshape[0m: [960, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_681 [36mshape[0m: [960] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.16/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_30/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 960, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (960,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 960 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_66/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m161 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.16/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.16/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.16/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.16/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.16/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_66/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_31/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m162 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.16/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.16/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_683 [36mshape[0m: [160, 960, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_684 [36mshape[0m: [160] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.16/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_31/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 960, 160) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (160,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_67/Add:0 [34mshape[0m: (1, 2, 2, 160) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m163 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Add[35m onnx_op_name[0m: /1/features/features.16/Add
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.15/Add_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.16/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.16/Add_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: add
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: tf.compat.v1.transpose_34/transpose:0 [34mshape[0m: (1, 160, 2, 2) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mname[0m: tf.compat.v1.transpose_35/transpose:0 [34mshape[0m: (1, 160, 2, 2) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_69/Add:0 [34mshape[0m: (1, 160, 2, 2) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m164 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.17/conv/conv.0/conv.0.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.16/Add_output_0 [36mshape[0m: [1, 160, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_686 [36mshape[0m: [960, 160, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_687 [36mshape[0m: [960] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.17/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.compat.v1.transpose_36/transpose:0 [34mshape[0m: (1, 2, 2, 160) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 160, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (960,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_70/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m165 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.17/conv/conv.0/conv.0.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.17/conv/conv.0/conv.0.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.17/conv/conv.0/conv.0.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.17/conv/conv.0/conv.0.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.17/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_70/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_32/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m166 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.17/conv/conv.1/conv.1.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.17/conv/conv.0/conv.0.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_689 [36mshape[0m: [960, 1, 3, 3] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_690 [36mshape[0m: [960] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.17/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: depthwise_conv2d_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_32/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (3, 3, 960, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (960,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1, 1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 960 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_71/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m167 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.17/conv/conv.1/conv.1.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.17/conv/conv.1/conv.1.0/Conv_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.17/conv/conv.1/conv.1.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.17/conv/conv.1/conv.1.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.17/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_71/Add:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_33/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m168 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.17/conv/conv.2/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.17/conv/conv.1/conv.1.2/Clip_output_0 [36mshape[0m: [1, 960, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_692 [36mshape[0m: [320, 960, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_693 [36mshape[0m: [320] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.17/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 320, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.nn.relu6_33/Relu6:0 [34mshape[0m: (1, 2, 2, 960) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 960, 320) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (320,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_72/Add:0 [34mshape[0m: (1, 2, 2, 320) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m169 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Conv[35m onnx_op_name[0m: /1/features/features.18/features.18.0/Conv
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.17/conv/conv.2/Conv_output_0 [36mshape[0m: [1, 320, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: onnx::Conv_695 [36mshape[0m: [1280, 320, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: onnx::Conv_696 [36mshape[0m: [1280] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.18/features.18.0/Conv_output_0 [36mshape[0m: [1, 1280, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: convolution_v2
+[32mINFO:[0m [34m input.1.input[0m: [34mname[0m: tf.math.add_72/Add:0 [34mshape[0m: (1, 2, 2, 320) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.weights[0m: [34mshape[0m: (1, 1, 320, 1280) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.bias[0m: [34mshape[0m: (1280,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.strides[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.5.dilations[0m: [34mval[0m: [1, 1] 
+[32mINFO:[0m [34m input.6.padding[0m: [34mval[0m: SAME 
+[32mINFO:[0m [34m input.7.group[0m: [34mval[0m: 1 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.add_73/Add:0 [34mshape[0m: (1, 2, 2, 1280) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m170 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Clip[35m onnx_op_name[0m: /1/features/features.18/features.18.2/Clip
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.18/features.18.0/Conv_output_0 [36mshape[0m: [1, 1280, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: /1/features/features.18/features.18.2/Constant_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: /1/features/features.18/features.18.2/Constant_1_output_0 [36mshape[0m: [] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/features/features.18/features.18.2/Clip_output_0 [36mshape[0m: [1, 1280, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: relu6
+[32mINFO:[0m [34m input.1.features[0m: [34mname[0m: tf.math.add_73/Add:0 [34mshape[0m: (1, 2, 2, 1280) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.min_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m input.3.max_value[0m: [34mshape[0m: (1,) [34mdtype[0m: float32 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.nn.relu6_34/Relu6:0 [34mshape[0m: (1, 2, 2, 1280) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m171 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: GlobalAveragePool[35m onnx_op_name[0m: /1/GlobalAveragePool
+[32mINFO:[0m [36m input_name.1[0m: /1/features/features.18/features.18.2/Clip_output_0 [36mshape[0m: [1, 1280, 2, 2] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/GlobalAveragePool_output_0 [36mshape[0m: [1, 1280, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: reduce_mean
+[32mINFO:[0m [34m input.1.input_tensor[0m: [34mname[0m: tf.nn.relu6_34/Relu6:0 [34mshape[0m: (1, 2, 2, 1280) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.axis[0m: [34mval[0m: [1, 2] 
+[32mINFO:[0m [34m input.3.keepdims[0m: [34mval[0m: True 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.math.reduce_mean/Mean:0 [34mshape[0m: (1, 1, 1, 1280) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m172 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Flatten[35m onnx_op_name[0m: /1/Flatten
+[32mINFO:[0m [36m input_name.1[0m: /1/GlobalAveragePool_output_0 [36mshape[0m: [1, 1280, 1, 1] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: /1/Flatten_output_0 [36mshape[0m: [1, 1280] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: reshape
+[32mINFO:[0m [34m input.1.tensor[0m: [34mname[0m: tf.compat.v1.transpose_37/transpose:0 [34mshape[0m: (1, 1280, 1, 1) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.shape[0m: [34mval[0m: [1, 1280] 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.reshape/Reshape:0 [34mshape[0m: (1, 1280) [34mdtype[0m: <dtype: 'float32'> 
+
+[32mINFO:[0m [32m173 / 173[0m
+[32mINFO:[0m [35monnx_op_type[0m: Gemm[35m onnx_op_name[0m: /1/classifier/classifier.1/Gemm
+[32mINFO:[0m [36m input_name.1[0m: /1/Flatten_output_0 [36mshape[0m: [1, 1280] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.2[0m: 1.classifier.1.weight [36mshape[0m: [10, 1280] [36mdtype[0m: float32
+[32mINFO:[0m [36m input_name.3[0m: 1.classifier.1.bias [36mshape[0m: [10] [36mdtype[0m: float32
+[32mINFO:[0m [36m output_name.1[0m: logits [36mshape[0m: [1, 10] [36mdtype[0m: float32
+[32mINFO:[0m [35mtf_op_type[0m: matmul
+[32mINFO:[0m [34m input.1.x[0m: [34mname[0m: Placeholder:0 [34mshape[0m: (1, 1280) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.2.y[0m: [34mshape[0m: (1280, 10) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.3.z[0m: [34mshape[0m: (10,) [34mdtype[0m: <dtype: 'float32'> 
+[32mINFO:[0m [34m input.4.alpha[0m: [34mval[0m: 1.0 
+[32mINFO:[0m [34m input.5.beta[0m: [34mval[0m: 1.0 
+[32mINFO:[0m [34m output.1.output[0m: [34mname[0m: tf.__operators__.add/AddV2:0 [34mshape[0m: (1, 10) [34mdtype[0m: <dtype: 'float32'> 
+
+[07msaved_model output started[0m ==========================================================
+Saved artifact at '<gecici>\onnx2tf_cikti'. The following endpoints are available:
+
+* Endpoint 'serving_default'
+  inputs_0 (POSITIONAL_ONLY): TensorSpec(shape=(1, 32, 32, 3), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(1, 10), dtype=tf.float32, name=None)
+[32msaved_model output complete![0m
+[32mFloat32 tflite output complete![0m
+[32mFloat16 tflite output complete![0m
+[32mDynamic Range Quantization tflite output complete![0m
+
+[34mSignature information for quantization[0m
+[34msignature_name[0m: serving_default
+[34minput_name.0[0m: input [34mshape[0m: (1, 32, 32, 3) [34mdtype[0m: <dtype: 'float32'>
+[34moutput_name.0[0m: output_0 [34mshape[0m: (1, 10) [34mdtype[0m: <dtype: 'float32'>
+[34mquant_norm_mean[0m: [[[[0.485 0.456 0.406]]]] 
+[34mquant_norm_std[0m: [[[[0.229 0.224 0.225]]]] 
+
+[32mINT8 Quantization tflite output complete![0m
+[32mFull INT8 Quantization tflite output complete![0m
+[32mINT8 Quantization with int16 activations tflite output complete![0m
+[32mFull INT8 Quantization with int16 activations tflite output complete![0m
+
+fully_quantize: 0, inference_type: 6, input_inference_type: FLOAT32, output_inference_type: FLOAT32
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
